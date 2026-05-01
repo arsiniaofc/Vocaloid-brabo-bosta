@@ -1040,7 +1040,7 @@ const App: React.FC = () => {
 
 
   return (
-    <div className="flex flex-col h-screen bg-synth-dark text-slate-200 font-sans overflow-hidden">
+    <div className="flex flex-col h-screen bg-synth-dark text-slate-200 font-sans overflow-hidden select-none safe-area-top">
       
       {/* HEADER */}
       <header className="px-3 py-2 bg-synth-dark/95 border-b border-synth-grid flex justify-between items-center shrink-0 z-20">
@@ -1074,7 +1074,7 @@ const App: React.FC = () => {
       </header>
 
       {/* MAIN CONTENT AREA */}
-      <main className="flex-1 overflow-y-auto overflow-x-hidden relative p-2 pb-28 scroll-smooth">
+      <main className="flex-1 overflow-y-auto overflow-x-hidden relative p-2 pb-40 scroll-smooth safe-area-bottom">
         
         {/* RENDER PROGRESS OVERLAY */}
         {isGenerating && (
@@ -1781,34 +1781,34 @@ const App: React.FC = () => {
       </div>
 
       {/* BOTTOM NAV */}
-      <nav className="fixed bottom-0 left-0 right-0 bg-synth-dark border-t border-synth-grid h-16 z-50 flex justify-around items-center px-2 pb-safe overflow-x-auto">
-          <button onClick={() => setActiveTab('COMPOSE')} className={`flex flex-col items-center gap-1 p-2 rounded-lg transition-colors min-w-[64px] ${activeTab === 'COMPOSE' ? 'text-synth-accent' : 'text-slate-500 hover:text-slate-300'}`}>
+      <nav className="fixed bottom-0 left-0 right-0 bg-synth-dark/95 backdrop-blur-lg border-t border-synth-grid h-16 z-50 flex justify-around items-center px-2 pb-safe overflow-x-auto no-scrollbar">
+          <button onClick={() => setActiveTab('COMPOSE')} className={`flex flex-col items-center gap-1 p-2 rounded-lg transition-colors min-w-[60px] active:bg-slate-800 ${activeTab === 'COMPOSE' ? 'text-synth-accent' : 'text-slate-500'}`}>
               <Piano size={20} />
-              <span className="text-[9px] font-bold">COMPOSE</span>
+              <span className="text-[8px] font-bold">COMPOSE</span>
           </button>
-          <button onClick={() => setActiveTab('PLAYLIST')} className={`flex flex-col items-center gap-1 p-2 rounded-lg transition-colors min-w-[64px] ${activeTab === 'PLAYLIST' ? 'text-emerald-400' : 'text-slate-500 hover:text-slate-300'}`}>
+          <button onClick={() => setActiveTab('PLAYLIST')} className={`flex flex-col items-center gap-1 p-2 rounded-lg transition-colors min-w-[60px] active:bg-slate-800 ${activeTab === 'PLAYLIST' ? 'text-emerald-400' : 'text-slate-500'}`}>
               <ListMusic size={20} />
-              <span className="text-[9px] font-bold">PLAYLIST</span>
+              <span className="text-[8px] font-bold">PLAYLIST</span>
           </button>
-           <button onClick={() => setActiveTab('RACK')} className={`flex flex-col items-center gap-1 p-2 rounded-lg transition-colors min-w-[64px] ${activeTab === 'RACK' ? 'text-synth-accent' : 'text-slate-500 hover:text-slate-300'}`}>
+           <button onClick={() => setActiveTab('RACK')} className={`flex flex-col items-center gap-1 p-2 rounded-lg transition-colors min-w-[60px] active:bg-slate-800 ${activeTab === 'RACK' ? 'text-synth-accent' : 'text-slate-500'}`}>
               <Layers size={20} />
-              <span className="text-[9px] font-bold">RACK</span>
+              <span className="text-[8px] font-bold">RACK</span>
           </button>
-           <button onClick={() => setActiveTab('VOICE')} className={`flex flex-col items-center gap-1 p-2 rounded-lg transition-colors min-w-[64px] ${activeTab === 'VOICE' ? 'text-synth-accent' : 'text-slate-500 hover:text-slate-300'}`}>
+           <button onClick={() => setActiveTab('VOICE')} className={`flex flex-col items-center gap-1 p-2 rounded-lg transition-colors min-w-[60px] active:bg-slate-800 ${activeTab === 'VOICE' ? 'text-synth-accent' : 'text-slate-500'}`}>
               <Sliders size={20} />
-              <span className="text-[9px] font-bold">VOICE</span>
+              <span className="text-[8px] font-bold">VOICE</span>
           </button>
-           <button onClick={() => setActiveTab('SAMPLER')} className={`flex flex-col items-center gap-1 p-2 rounded-lg transition-colors min-w-[64px] ${activeTab === 'SAMPLER' ? 'text-synth-pop animate-pulse-slow' : 'text-slate-500 hover:text-slate-300'}`}>
+           <button onClick={() => setActiveTab('SAMPLER')} className={`flex flex-col items-center gap-1 p-2 rounded-lg transition-colors min-w-[60px] active:bg-slate-800 ${activeTab === 'SAMPLER' ? 'text-synth-pop' : 'text-slate-500'}`}>
               <Music2 size={20} />
-              <span className="text-[9px] font-bold">SAMPLER</span>
+              <span className="text-[8px] font-bold">SAMPLER</span>
           </button>
-           <button onClick={() => setActiveTab('MATH')} className={`flex flex-col items-center gap-1 p-2 rounded-lg transition-colors min-w-[64px] ${activeTab === 'MATH' ? 'text-synth-pop' : 'text-slate-500 hover:text-slate-300'}`}>
+           <button onClick={() => setActiveTab('MATH')} className={`flex flex-col items-center gap-1 p-2 rounded-lg transition-colors min-w-[60px] active:bg-slate-800 ${activeTab === 'MATH' ? 'text-synth-pop' : 'text-slate-500'}`}>
               <SquareActivity size={20} />
-              <span className="text-[9px] font-bold">MATH</span>
+              <span className="text-[8px] font-bold">MATH</span>
           </button>
-           <button onClick={() => setActiveTab('CALC')} className={`flex flex-col items-center gap-1 p-2 rounded-lg transition-colors min-w-[64px] ${activeTab === 'CALC' ? 'text-orange-400' : 'text-slate-500 hover:text-slate-300'}`}>
+           <button onClick={() => setActiveTab('CALC')} className={`flex flex-col items-center gap-1 p-2 rounded-lg transition-colors min-w-[60px] active:bg-slate-800 ${activeTab === 'CALC' ? 'text-orange-400' : 'text-slate-500'}`}>
               <Calculator size={20} />
-              <span className="text-[9px] font-bold">CALC</span>
+              <span className="text-[8px] font-bold">CALC</span>
           </button>
       </nav>
 
